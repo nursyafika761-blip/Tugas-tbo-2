@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tugas TBO</title>
+<style>
+:root{background:#fff;color-scheme:light}
+body{margin:0;background:#fff}
+.switch{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:center;gap:8px;background:#fff;border-bottom:1px solid #ddd;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:30}
+.switch button{flex:1;max-width:360px;font:600 14px/1.3 system-ui,sans-serif;padding:9px 12px;border-radius:12px;border:2px solid #2f2a1f;background:#fff;color:#2f2a1f;cursor:pointer}
+.switch button[aria-pressed="true"]{background:#2f2a1f;color:#fff}
+.switch button:focus-visible{outline:3px solid #14B4F5;outline-offset:2px}
+#t1{--b1:#008DE9;--b2:#14B4F5;--b3:#BADFF9;--am:#FDC676;--br:#7D6A46;--tx:#2f2a1f;--bg:#F4F9FD;--tint:#EAF5FD;}
+#t1 *{box-sizing:border-box}
+#t1{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#t1 .hero{background:var(--b1);color:#fff;padding:40px 20px 84px;text-align:center}
+#t1 .hero small{display:inline-block;background:var(--am);color:var(--tx);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:3px 14px;border-radius:99px}
+#t1 .hero h1{margin:14px 0 8px;font-size:clamp(32px,7vw,52px);line-height:1.1;font-weight:800}
+#t1 .hero p{margin:0 auto;max-width:560px;opacity:.95}
+#t1 .w{max-width:940px;margin:0 auto;padding:0 16px 40px}
+#t1 .nav{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:-52px;position:relative}
+#t1 .nv{font:inherit;text-align:center;background:#fff;color:var(--tx);border:2px solid var(--b3);border-radius:16px;padding:14px 8px;cursor:pointer;box-shadow:0 4px 14px rgba(0,141,233,.15);transition:transform .15s}
+#t1 .nv:hover{transform:translateY(-3px)}
+#t1 .nv i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--b1);color:#fff;display:grid;place-items:center;margin:0 auto 6px;font-weight:700;font-size:14px}
+#t1 .nv b{display:block;font-size:16px}
+#t1 .nv span{display:block;font-size:12.5px;color:var(--br);line-height:1.35}
+#t1 .nv.on{background:var(--am);border-color:var(--am)}
+#t1 .nv.on span{color:var(--tx)}
+#t1 .nv:focus-visible{outline:3px solid var(--b2);outline-offset:2px}
+#t1 .pane{background:#fff;border:2px solid var(--b3);border-radius:22px;padding:30px 28px;margin-top:22px;scroll-margin-top:14px}
+#t1 .dp{display:none}
+#t1 .dp.on{display:block;animation:fd .3s}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#t1 .dp>h2{margin:0;font-size:clamp(26px,5vw,32px);font-weight:800;color:var(--b1)}
+#t1 .dp>h2:after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--am);margin-top:8px}
+#t1 .lead{color:var(--br);margin:10px 0 20px}
+#t1 h3{margin:24px 0 8px;font-size:17px;color:var(--b1)}
+#t1 .dc{background:var(--tint);border-left:5px solid var(--b1);border-radius:10px;padding:14px 18px;margin:0 0 12px}
+#t1 .dc h3{margin:0 0 4px;font-size:16px}
+#t1 .dc p{margin:0}
+#t1 .gd{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:12px}
+#t1 .gd .dc{margin:0}
+#t1 p{margin:0 0 10px}
+#t1 code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#FFF3DC;color:#6b5a38;border-radius:6px;padding:1px 7px;font-size:14px}
+#t1 pre{font-family:ui-monospace,Menlo,Consolas,monospace;background:#fff;color:var(--tx);border:1px solid var(--b3);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:8px 0 0;font-size:14px;line-height:1.6}
+#t1 .sym{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#t1 .sym div{background:var(--b1);color:#fff;border-radius:10px;padding:6px 14px;font-size:14px}
+#t1 .sym b{color:var(--am);margin-right:6px;font-size:18px}
+#t1 .nest div{border-radius:14px;padding:10px 12px;margin-top:8px}
+#t1 .nest span{display:block;font-weight:600;font-size:14px}
+#t1 .n0{background:#F2F9FE}
+#t1 .n1{background:var(--b3)}
+#t1 .n2{background:var(--b1);color:#fff}
+#t1 .n3{background:var(--br);color:#fff}
+#t1 .tw{overflow-x:auto;margin-top:14px}
+#t1 table{border-collapse:collapse;width:100%;font-size:14px}
+#t1 th,#t1 td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--b3)}
+#t1 th{background:var(--b1);color:#fff}
+#t1 tr.hl td{background:#FFF0D2;font-weight:700}
+#t1 .tree{display:block;margin:6px auto 0;max-width:340px;width:100%}
+#t1 button.bt{font:inherit;font-weight:600;border:2px solid var(--b1);border-radius:10px;padding:7px 16px;background:var(--b1);color:#fff;cursor:pointer}
+#t1 button.alt{background:#fff;color:var(--b1)}
+#t1 button.sel{background:var(--am);border-color:var(--am);color:var(--tx)}
+#t1 input{font:inherit;padding:8px 12px;border:2px solid var(--b3);border-radius:10px;background:#fff;color:var(--tx);width:160px;max-width:100%}
+#t1 input:focus{outline:none;border-color:var(--b1)}
+#t1 .row{display:flex;gap:8px;flex-wrap:wrap}
+#t1 .sim{background:var(--tint);border-radius:14px;padding:18px}
+#t1 .tape{display:flex;gap:4px;margin:16px 0;flex-wrap:wrap}
+#t1 .tape span{width:34px;height:38px;border:2px solid var(--b3);border-radius:8px;display:grid;place-items:center;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;background:#fff}
+#t1 .tape .done{background:var(--b1);border-color:var(--b1);color:#fff}
+#t1 .tape .cur{background:var(--am);border-color:var(--am)}
+#t1 .two{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+#t1 .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--br);margin-bottom:4px}
+#t1 .stk{display:flex;flex-direction:column-reverse;gap:4px;min-height:130px;width:90px;border:3px solid var(--b1);border-top:0;border-radius:0 0 10px 10px;padding:6px;background:#fff}
+#t1 .blk{background:var(--b1);color:#fff;text-align:center;border-radius:6px;font-weight:700;line-height:26px}
+#t1 .ok{color:#15803d;font-weight:700}
+#t1 .no{color:#b91c1c;font-weight:700}
+#t1 .note{background:#FFF3DC;color:#5a4a2c;border-left:5px solid var(--am);border-radius:10px;padding:12px 16px;margin-top:12px}
+#t1 footer{text-align:center;color:var(--br);font-size:14px;padding:4px 0 24px}
+@media(max-width:700px){#t1 .hero{padding:30px 16px 76px}
+#t1 .nav{grid-template-columns:repeat(2,1fr)}
+#t1 .nv:last-child{grid-column:span 2}
+#t1 .pane{padding:22px 16px}
+}
+#t1 .pane{scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))}
+#t2{--g1:#3f4d36;--g2:#526247;--g3:#647352;--cr:#FFF1E7;--pe:#FFD9BF;--tx:#26301f;}
+#t2 *{box-sizing:border-box}
+#t2{margin:0;background:var(--cr);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#t2 .w{max-width:1020px;margin:0 auto;padding:0 16px 40px}
+#t2 .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;padding:34px 0 8px}
+#t2 .tag{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--g3);border:1px solid var(--g3);border-radius:99px;padding:3px 12px}
+#t2 .hero h1{font-size:clamp(30px,6vw,50px);line-height:1.1;margin:14px 0;color:var(--g1)}
+#t2 .hero h1 em{font-style:normal;background:var(--pe);padding:0 8px;border-radius:10px}
+#t2 .hero p{margin:0;max-width:520px;color:#4a5640}
+#t2 .stats{background:var(--g1);color:var(--cr);border-radius:26px;padding:22px;display:grid;gap:14px;align-content:center}
+#t2 .stats b{display:block;font-size:36px;line-height:1;color:var(--pe)}
+#t2 .stats span{font-size:14px;opacity:.9}
+#t2 .sub{margin:26px 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--g3)}
+#t2 .f{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+#t2 button{font:inherit;font-size:15px;border:1px solid var(--g2);background:transparent;color:var(--g1);border-radius:99px;padding:6px 16px;cursor:pointer}
+#t2 button.on{background:var(--g2);color:var(--cr)}
+#t2 .bento{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+#t2 .c{background:var(--g2);color:var(--cr);border-radius:22px;padding:20px;transition:transform .2s}
+#t2 .c:hover{transform:translateY(-4px)}
+#t2 .c.hide{display:none}
+#t2 .c .ic{font-size:30px;line-height:1}
+#t2 .c h3{margin:10px 0 6px;font-size:18px;color:var(--pe)}
+#t2 .c p{margin:0 0 10px;font-size:14.5px}
+#t2 .c small{display:block;border-top:1px solid rgba(255,241,231,.3);padding-top:8px;font-size:13px}
+#t2 .c .t{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+#t2 .c .t i{font-style:normal;font-size:11px;background:rgba(255,241,231,.18);border-radius:99px;padding:1px 9px}
+#t2 .lab{background:#fff;border:2px solid var(--g2);border-radius:26px;padding:24px;margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#t2 .lab h2{margin:0 0 6px;color:var(--g1)}
+#t2 .lab p{margin:0;color:#4a5640}
+#t2 .fld{margin-bottom:16px}
+#t2 .fld label{font-weight:600;font-size:14px;color:var(--g1)}
+#t2 input{font:inherit;display:block;width:100%;padding:9px 12px;border:1px solid var(--g3);border-radius:10px;background:var(--cr);color:var(--tx);margin:4px 0}
+#t2 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--g3);color:var(--cr);border-radius:6px;padding:1px 7px}
+#t2 .res{display:inline-block;margin-top:4px;font-weight:700;font-size:14px;border-radius:99px;padding:2px 12px}
+#t2 .res.y{background:#dcefd8;color:#15803d}
+#t2 .res.n{background:#fbdcdc;color:#b91c1c}
+#t2 .end{margin-top:34px;background:var(--g1);color:var(--cr);border-radius:26px;padding:28px}
+#t2 .end h2{margin:0 0 10px;color:var(--pe)}
+#t2 .end p{margin:0 0 18px;max-width:700px}
+#t2 .pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+#t2 .pts div{background:rgba(255,241,231,.12);border-radius:16px;padding:12px 14px;font-size:14.5px}
+#t2 .pts b{color:var(--pe);display:block}
+#t2 footer{text-align:center;color:var(--g3);font-size:14px;padding:6px}
+@media(max-width:720px){#t2 .hero,#t2 .lab{grid-template-columns:1fr}
+#t2 .stats{grid-template-columns:repeat(3,1fr)}
+#t2 .stats b{font-size:28px}
+}
+
+/* ===== Navigasi atas ===== */
+.switch{--ac:#008DE9;align-items:center;justify-content:space-between;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 4px 18px rgba(20,40,60,.08);border:0}
+body[data-tab="t2"] .switch{--ac:#526247}
+.brand{font:800 15px/1.2 system-ui,sans-serif;color:var(--ac);white-space:nowrap}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:1;max-width:560px;background:#eef1f4;border-radius:99px;padding:4px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:99px;background:var(--ac);transition:transform .35s cubic-bezier(.3,.8,.3,1),background .35s}
+body[data-tab="t2"] .seg i{transform:translateX(100%)}
+.switch .seg button{position:relative;max-width:none;border:0;border-radius:99px;background:transparent;transition:color .3s}
+.switch .seg button[aria-pressed="true"]{background:transparent;color:#fff}
+.bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#FDC676;transform-origin:left;transform:scaleX(0)}
+@media(max-width:700px){.brand{display:none}.switch .seg button{font-size:12.5px;padding:8px 6px}}
+/* ===== Efek halaman ===== */
+main:not([hidden]){animation:masuk .45s ease}
+@keyframes masuk{from{opacity:.2;transform:translateY(14px)}to{opacity:1;transform:none}}
+#t1 .hero{background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.22) 0 90px,transparent 91px),radial-gradient(circle at 88% 75%,rgba(253,198,118,.45) 0 120px,transparent 121px),linear-gradient(135deg,#006fc4,#008DE9 55%,#14B4F5)}
+#t1 .dc,#t2 .pts div{transition:transform .2s,box-shadow .2s}
+#t1 .dc:hover,#t2 .pts div:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,60,100,.12)}
+#t1 .pane{box-shadow:0 14px 36px rgba(0,141,233,.12)}
+#t2 .c{background:linear-gradient(155deg,#5d6f50,#47553d);box-shadow:0 10px 24px rgba(63,77,54,.22)}
+#t2 .c .ic{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:16px;background:rgba(255,241,231,.16)}
+.lanjut{display:block;margin:0 auto 34px;font:700 15px system-ui,sans-serif;color:#fff;border:0;border-radius:99px;padding:13px 26px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.16);transition:transform .2s}
+.lanjut:hover{transform:translateY(-2px)}
+#t1 .lanjut{background:#008DE9}#t2 .lanjut{background:#526247}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-tab="t1">
+<nav class="switch" aria-label="Pilih materi">
+<span class="brand">Tugas TBO</span>
+<div class="seg"><i></i>
+<button type="button" data-v="t1" aria-pressed="true">Context Free Language</button>
+<button type="button" data-v="t2" aria-pressed="false">Pemanfaatan Teori</button>
+</div>
+<span class="brand" aria-hidden="true" style="visibility:hidden">Tugas TBO</span>
+<span class="bar" id="bar"></span>
+</nav>
+<main id="t1">
+<header class="hero">
+<small>Teori Bahasa dan Automata</small>
+<h1>Context Free Language</h1>
+<p>Bahasa yang dihasilkan oleh CFG dan dikenali oleh Pushdown Automata.</p>
+</header>
+<div class="w">
+<nav class="nav" id="nav">
+<button class="nv" data-p="0"><i>1</i><b>What</b><span>Definisi dan Chomsky</span></button>
+<button class="nv" data-p="1"><i>2</i><b>Why</b><span>Alasan penting</span></button>
+<button class="nv" data-p="2"><i>3</i><b>How</b><span>Derivasi dan parse tree</span></button>
+<button class="nv" data-p="3"><i>4</i><b>Mesin Logic</b><span>Pushdown Automata</span></button>
+<button class="nv" data-p="4"><i>5</i><b>Examples</b><span>Contoh grammar</span></button>
+</nav>
+
+<div class="pane" id="pane">
+
+<section class="dp" id="dp0">
+<h2>What</h2><p class="lead">Apa itu Context Free Language?</p>
+<div class="dc"><h3>Definisi</h3><p><b>CFL</b> adalah bahasa yang dapat dihasilkan oleh <b>Context Free Grammar (CFG)</b>: grammar yang ruas kiri aturannya hanya satu variabel (<code>A → α</code>), sehingga penggantiannya tidak bergantung pada konteks.</p></div>
+<p>Grammar dinyatakan sebagai <code>G = (V, Σ, R, S)</code>:</p>
+<div class="sym"><div><b>V</b>variabel</div><div><b>Σ</b>terminal</div><div><b>R</b>aturan produksi</div><div><b>S</b>simbol awal</div></div>
+<h3>Relasi dengan Klasifikasi Chomsky</h3>
+<div class="nest"><div class="n0"><span>Tipe 0: Recursively Enumerable</span>
+<div class="n1"><span>Tipe 1: Context Sensitive</span>
+<div class="n2"><span>Tipe 2: Context Free (CFL) ← materi ini</span>
+<div class="n3"><span>Tipe 3: Regular</span></div></div></div></div></div>
+<div class="tw"><table>
+<tr><th>Tipe</th><th>Bentuk aturan</th><th>Mesin pengenal</th></tr>
+<tr><td>0</td><td>Tanpa batasan</td><td>Turing Machine</td></tr>
+<tr><td>1</td><td>α A β → α γ β</td><td>Linear Bounded Automata</td></tr>
+<tr class="hl"><td>2</td><td>A → α</td><td>Pushdown Automata</td></tr>
+<tr><td>3</td><td>A → aB | a</td><td>Finite Automata</td></tr>
+</table></div>
+</section>
+
+<section class="dp" id="dp1">
+<h2>Why</h2><p class="lead">Mengapa CFL penting?</p>
+<div class="gd">
+<div class="dc"><h3>Melampaui regular</h3><p>Finite automata tidak punya memori, sehingga tak bisa mengenali aⁿbⁿ atau kurung seimbang.</p></div>
+<div class="dc"><h3>Struktur bersarang</h3><p>Ekspresi, blok kode, dan tag HTML/XML bersifat rekursif dan natural ditulis dengan CFG.</p></div>
+<div class="dc"><h3>Dasar compiler</h3><p>Sintaks bahasa pemrograman ditulis sebagai CFG (notasi BNF) dan diperiksa oleh parser.</p></div>
+<div class="dc"><h3>Bahasa alami</h3><p>Struktur kalimat dimodelkan dengan grammar untuk keperluan parsing.</p></div>
+</div>
+</section>
+
+<section class="dp" id="dp2">
+<h2>How</h2><p class="lead">Bagaimana CFL bekerja?</p>
+<div class="dc"><h3>Derivasi</h3><p>Mulai dari S, ganti variabel dengan aturan produksi sampai tersisa terminal. Dengan <code>S → aSb | ε</code>:</p><pre>S ⇒ aSb ⇒ aaSbb ⇒ aabb</pre></div>
+<div class="dc"><h3>Parse tree untuk aabb</h3>
+<svg class="tree" viewBox="0 0 400 240" role="img" aria-label="Parse tree string aabb">
+<g stroke="#008DE9" stroke-width="2" fill="none"><path d="M200 41L130 69M200 41V69M200 41L270 69M200 101L150 129M200 101V129M200 101L250 129M200 161V189"/></g>
+<g fill="#008DE9"><circle cx="200" cy="25" r="16"/><circle cx="130" cy="85" r="16"/><circle cx="200" cy="85" r="16"/><circle cx="270" cy="85" r="16"/><circle cx="150" cy="145" r="16"/><circle cx="200" cy="145" r="16"/><circle cx="250" cy="145" r="16"/></g>
+<circle cx="200" cy="205" r="16" fill="#FDC676"/>
+<g fill="#fff" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif"><text x="200" y="30">S</text><text x="130" y="90">a</text><text x="200" y="90">S</text><text x="270" y="90">b</text><text x="150" y="150">a</text><text x="200" y="150">S</text><text x="250" y="150">b</text></g>
+<text x="200" y="210" text-anchor="middle" font-size="15" font-weight="700" fill="#2f2a1f" font-family="system-ui,sans-serif">ε</text>
+</svg></div>
+<div class="dc"><h3>Ambiguitas</h3><p>Grammar ambigu jika satu string punya lebih dari satu parse tree, misalnya <code>E → E+E | E*E | id</code>. Untuk ekspresi seperti ini, solusinya menulis ulang grammar dengan tingkatan operator.</p></div>
+<div class="dc"><h3>Bentuk normal dan pumping lemma</h3><p><b>CNF</b>: <code>A → BC | a</code>. <b>GNF</b>: <code>A → aα</code>. <b>Pumping Lemma</b> untuk CFL dipakai membuktikan bahasa seperti aⁿbⁿcⁿ bukan CFL.</p></div>
+</section>
+
+<section class="dp" id="dp3">
+<h2>Mesin Logic</h2><p class="lead">Pushdown Automata (PDA)</p>
+<div class="gd">
+<div class="dc"><h3>What</h3><p>PDA adalah finite automata yang diberi <b>stack</b> sebagai memori. PDA non-deterministik ekuivalen dengan CFG. Formalnya 7-tuple <code>(Q, Σ, Γ, δ, q₀, Z₀, F)</code>.</p></div>
+<div class="dc"><h3>How</h3><p>Tiap transisi membaca input dan puncak stack, lalu berpindah state sambil <b>push</b> atau <b>pop</b>. Untuk aⁿbⁿ: a lalu push A, b lalu pop A, diterima jika input habis dan stack kosong.</p></div>
+</div>
+<div class="sim">
+<div class="row"><input id="inp" value="aaabbb" aria-label="String input" autocapitalize="off"><button class="bt" id="b1">Langkah ▶</button><button class="bt alt" id="b2">Jalankan semua</button><button class="bt alt" id="b3">Reset</button></div>
+<div class="tape" id="tape"></div>
+<div class="two"><div><div class="lbl">Stack</div><div class="stk" id="stk"></div></div><div><div class="lbl">Status</div><div id="stat"></div></div></div>
+</div>
+</section>
+
+<section class="dp" id="dp4">
+<h2>Examples</h2><p class="lead">Contoh grammar dan derivasinya</p>
+<div class="row" id="ext" style="margin-bottom:14px"></div>
+<div id="ex"></div>
+</section>
+</div>
+</div>
+<footer>Tugas TBO: Teori Bahasa dan Automata</footer>
+<button class="lanjut" data-go="t2">Lanjut: Pemanfaatan Teori →</button>
+</main>
+<main id="t2" hidden>
+<div class="w">
+<section class="hero">
+<div>
+<span class="tag">Teori Bahasa Formal &amp; Automata</span>
+<h1>Pemanfaatan <em>Pengetahuan</em> Teori Bahasa dan Automata</h1>
+<p>Dari compiler sampai game, konsep yang kita pelajari di kelas bekerja diam-diam di balik teknologi sehari-hari.</p>
+</div>
+<div class="stats">
+<div><b>8</b><span>bidang pemanfaatan</span></div>
+<div><b>4</b><span>teori dasar</span></div>
+<div><b>∞</b><span>string yang bisa dicek</span></div>
+</div>
+</section>
+
+<p class="sub">Pilih teori untuk melihat penerapannya</p>
+<div class="f" id="f">
+<button class="on" data-t="all">Semua</button>
+<button data-t="dfa">Regex / DFA</button>
+<button data-t="cfg">CFG</button>
+<button data-t="pda">PDA</button>
+<button data-t="fsm">FSM</button>
+</div>
+
+<div class="bento" id="b">
+<div class="c" data-t="dfa cfg pda"><div class="ic">🛠️</div><h3>Compiler dan Interpreter</h3><p>Lexical analyzer memecah kode menjadi token memakai automata; parser memeriksa sintaks memakai CFG dan prinsip PDA.</p><small>Contoh: GCC, Python, Java</small><div class="t"><i>DFA</i><i>CFG</i><i>PDA</i></div></div>
+<div class="c" data-t="dfa"><div class="ic">🔍</div><h3>Regular Expression</h3><p>Validasi email, nomor HP, dan password serta pencarian teks bekerja dengan mesin automata di baliknya.</p><small>Contoh: Ctrl+F, grep, validasi form</small><div class="t"><i>Regex</i><i>NFA/DFA</i></div></div>
+<div class="c" data-t="cfg pda"><div class="ic">🌐</div><h3>Parsing HTML, XML, JSON</h3><p>Tag dan kurung yang bersarang butuh grammar context free untuk diperiksa dan dibentuk menjadi pohon.</p><small>Contoh: JSON parser, validator XML</small><div class="t"><i>CFG</i><i>Parse tree</i></div></div>
+<div class="c" data-t="cfg"><div class="ic">💬</div><h3>Natural Language Processing</h3><p>Struktur kalimat (subjek, predikat, objek) dimodelkan dengan grammar untuk analisis sintaksis.</p><small>Contoh: penerjemah mesin, asisten suara</small><div class="t"><i>CFG</i><i>Parsing</i></div></div>
+<div class="c" data-t="fsm"><div class="ic">🎮</div><h3>Game, UI, dan Embedded</h3><p>Perilaku NPC, alur layar aplikasi, dan perangkat otomatis dimodelkan sebagai finite state machine.</p><small>Contoh: lampu lalu lintas, mesin vending</small><div class="t"><i>FSM</i><i>Mealy/Moore</i></div></div>
+<div class="c" data-t="dfa fsm"><div class="ic">🛡️</div><h3>Keamanan dan Verifikasi</h3><p>Intrusion detection mencocokkan pola serangan; model checking memastikan sistem tak masuk state berbahaya.</p><small>Contoh: antivirus, IDS</small><div class="t"><i>Pattern matching</i><i>Model checking</i></div></div>
+<div class="c" data-t="dfa cfg"><div class="ic">🧬</div><h3>Bioinformatika</h3><p>Pencarian pola pada urutan DNA dan pemodelan struktur sekunder RNA dengan automata dan grammar.</p><small>Contoh: analisis genom</small><div class="t"><i>Pattern matching</i><i>SCFG</i></div></div>
+<div class="c" data-t="fsm"><div class="ic">📡</div><h3>Protokol Jaringan</h3><p>Koneksi TCP (LISTEN, SYN-SENT, ESTABLISHED, dst.) digambarkan sebagai diagram state agar perilakunya tepat.</p><small>Contoh: TCP handshake</small><div class="t"><i>FSM</i><i>State diagram</i></div></div>
+</div>
+
+<section class="lab">
+<div>
+<h2>Coba: Validasi dengan Regex</h2>
+<p>Regular expression setara dengan finite automata. Ketik sesuatu dan lihat apakah polanya cocok.</p>
+</div>
+<div>
+<div class="fld"><label for="e">Email</label><input id="e" value="budi@kampus.ac.id" autocapitalize="off"><code>^[\w.+-]+@[\w-]+(\.[\w-]+)+$</code><br><span id="re" class="res"></span></div>
+<div class="fld"><label for="p">Nomor HP Indonesia</label><input id="p" value="081234567890"><code>^(\+62|0)8\d{8,11}$</code><br><span id="rp" class="res"></span></div>
+</div>
+</section>
+
+<section class="end">
+<h2>Kesimpulan</h2>
+<p>Teori bahasa formal dan automata membantu kita memahami bagaimana komputer membaca, memeriksa, dan memahami bahasa, baik bahasa pemrograman maupun bahasa manusia.</p>
+<div class="pts">
+<div><b>Regex / DFA</b>Mengenali pola dan token</div>
+<div><b>CFG</b>Menjelaskan struktur bersarang</div>
+<div><b>PDA</b>Memeriksa struktur dengan stack</div>
+<div><b>FSM</b>Memodelkan perilaku sistem</div>
+</div>
+</section>
+</div>
+<footer>Tugas TBO: Teori Bahasa dan Automata</footer>
+<button class="lanjut" data-go="t1">← Kembali: Context Free Language</button>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function show(p,scroll){
+  for(var k=0;k<5;k++)$('dp'+k).className='dp'+(k===p?' on':'');
+  document.querySelectorAll('.nv').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-p')===p)});
+  if(scroll)$('pane').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.nv').forEach(function(b){b.onclick=function(){show(+b.getAttribute('data-p'),true)}});
+/* PDA */
+var s,i,st,bad,seenB;
+function init(){s=$('inp').value.trim();i=0;st=[];bad='';seenB=false;draw()}
+function step(){
+  if(bad||i>=s.length)return;
+  var c=s[i];
+  if(c==='a'){if(seenB)bad='Ada a setelah b';else st.push('A')}
+  else if(c==='b'){seenB=true;if(!st.length)bad='Stack kosong saat membaca b';else st.pop()}
+  else bad='Simbol tidak valid: '+c;
+  if(!bad)i++;
+  draw();
+}
+function draw(){
+  var t='';
+  for(var k=0;k<s.length;k++)t+='<span class="'+(k<i?'done':(k===i&&!bad?'cur':''))+'">'+s[k].replace('&','&amp;').replace('<','&lt;')+'</span>';
+  $('tape').innerHTML=t||'<span></span>';
+  $('stk').innerHTML=st.map(function(){return '<div class="blk">A</div>'}).join('');
+  var m;
+  if(bad)m='<span class="no">DITOLAK</span><br>'+bad;
+  else if(i>=s.length)m=st.length?'<span class="no">DITOLAK</span><br>Stack belum kosong':'<span class="ok">DITERIMA</span><br>Input habis, stack kosong';
+  else m='Berikutnya: baca <b>'+s[i]+'</b> ('+(s[i]==='a'?'push A':'pop A')+')';
+  $('stat').innerHTML=m;
+}
+$('b1').onclick=step;
+$('b2').onclick=function(){while(!bad&&i<s.length)step()};
+$('b3').onclick=init;
+$('inp').oninput=init;
+init();
+/* Examples */
+var EX=[
+{n:'aⁿbⁿ',g:'S → aSb | ε',d:'S ⇒ aSb ⇒ aaSbb ⇒ aaaSbbb ⇒ aaabbb',w:'aaabbb',k:'Setiap a berpasangan dengan satu b. Tidak bisa dikenali bahasa regular.'},
+{n:'Palindrom',g:'S → aSa | bSb | a | b | ε',d:'S ⇒ aSa ⇒ abSba ⇒ abba',w:'abba',k:'String yang sama jika dibaca dari kiri maupun kanan.'},
+{n:'Kurung seimbang',g:'S → (S)S | ε',d:'S ⇒ (S)S ⇒ ()S ⇒ ()(S)S ⇒ ()()S ⇒ ()()',w:'()()',k:'Dasar pengecekan kurung dan blok pada kode program.'},
+{n:'Ekspresi aritmetika',g:'E → E+T | T\nT → T*F | F\nF → (E) | id',d:'E ⇒ E+T ⇒ T+T ⇒ F+T ⇒ id+T ⇒ id+T*F ⇒ id+F*F ⇒ id+id*F ⇒ id+id*id',w:'id+id*id',k:'Tingkatan E, T, F membuat * lebih dulu dari + dan menghilangkan ambiguitas.'}];
+function showEx(x){
+  var b=$('ext').children;
+  for(var k=0;k<b.length;k++)b[k].className='bt'+(k===x?' sel':' alt');
+  var e=EX[x];
+  $('ex').innerHTML='<div class="dc"><h3>Grammar</h3><pre id="eg"></pre></div><div class="dc"><h3>Derivasi untuk <code id="ew"></code></h3><pre id="ed"></pre></div><div class="note" id="ek"></div>';
+  $('eg').textContent=e.g;$('ew').textContent=e.w;$('ed').textContent=e.d;$('ek').textContent=e.k;
+}
+EX.forEach(function(e,k){var b=document.createElement('button');b.textContent=e.n;b.onclick=function(){showEx(k)};$('ext').appendChild(b)});
+showEx(0);
+show(0,false);
+})();
+(function(){
+var btn=document.querySelectorAll('#f button'),cards=document.querySelectorAll('#b .c');
+btn.forEach(function(x){x.onclick=function(){
+  btn.forEach(function(y){y.className=y===x?'on':''});
+  var t=x.getAttribute('data-t');
+  cards.forEach(function(c){c.classList.toggle('hide',t!=='all'&&c.getAttribute('data-t').split(' ').indexOf(t)<0)});
+}});
+function bind(i,o,re){
+  var a=document.getElementById(i),b=document.getElementById(o);
+  function f(){var ok=re.test(a.value.trim());b.className='res '+(ok?'y':'n');b.textContent=ok?'✓ Cocok':'✗ Tidak cocok'}
+  a.addEventListener('input',f);f();
+}
+bind('e','re',/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/);
+bind('p','rp',/^(\+62|0)8\d{8,11}$/);
+})();
+(function(){
+  var bs=document.querySelectorAll('.switch button');
+  function go(v){
+    bs.forEach(function(b){var on=b.getAttribute('data-v')===v;b.setAttribute('aria-pressed',on);document.getElementById(b.getAttribute('data-v')).hidden=!on});
+    document.body.setAttribute('data-tab',v);
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  bs.forEach(function(b){b.onclick=function(){go(b.getAttribute('data-v'))}});
+  document.querySelectorAll('.lanjut').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-go'))}});
+  addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;document.getElementById('bar').style.transform='scaleX('+(m?h.scrollTop/m:0)+')'},{passive:true});
+  if(location.hash==='#pemanfaatan')go('t2');
+})();
+</script>
+</body>
+</html>
