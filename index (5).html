@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Context-Free Language dan Pushdown Logic</title>
+<meta name="claude:search" content="Halaman belajar Context-Free Language dan Pushdown Automata dengan gaya kaca lembut. Ada hero sederhana dengan kata berganti dan strip simbol berjalan, hierarki Chomsky, derivasi, simulator stack PDA, contoh grammar, kuis, serta bagian pemanfaatan teori bahasa formal dan automata dengan filter dan lab regex.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+:root{--b1:#008DE9;--b2:#14B4F5;--b3:#BADFF9;--am:#FDC676;--br:#7D6A46;--tx:#1d2a38;--mu:#5d6b7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;background:#F6FAFE}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--tx);font:16px/1.7 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 520px at 8% -4%,#BADFF9 0,transparent 62%),radial-gradient(700px 520px at 100% 18%,#FFE9C2 0,transparent 58%),#F6FAFE fixed}
+.gl{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #fff;box-shadow:0 10px 40px rgba(0,141,233,.12);border-radius:28px}
+.w{max-width:1120px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}
+.pill{display:flex;gap:4px;padding:6px;border-radius:99px;overflow-x:auto;max-width:100%}
+.pill a{white-space:nowrap;text-decoration:none;color:var(--tx);padding:9px 18px;border-radius:99px;font-weight:700;font-size:14.5px;transition:.2s}
+.pill a.on{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;box-shadow:0 6px 16px rgba(0,141,233,.35)}
+.pill a:not(.on):hover{background:var(--b3)}
+.hero{border-radius:44px;padding:52px 46px;display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:340px;height:340px;right:-80px;bottom:-120px;border-radius:50%;background:radial-gradient(circle,#FDC676 0,transparent 70%);opacity:.45}
+.hero>*{position:relative}
+.hero h1{margin:0 0 18px;font-size:clamp(36px,6vw,66px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+.gr{position:relative;z-index:0;background:linear-gradient(90deg,var(--b1),var(--b2));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.gr:after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px;background:var(--am);opacity:.7;border-radius:8px;z-index:-1}
+.hero p{color:var(--mu);font-size:17.5px;max-width:520px;margin:0 0 24px}
+.bt{display:inline-block;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--b1);color:var(--b1);background:#fff;border-radius:99px;padding:11px 26px;margin:0 8px 10px 0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.bt:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,141,233,.25)}
+.bt.p{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;border-color:transparent}
+.bt.s{padding:7px 18px;margin:0}
+.vis{position:relative;background:linear-gradient(160deg,#fff,#EAF5FD);border-radius:32px;padding:18px;box-shadow:0 20px 50px rgba(0,141,233,.2)}
+.tree{display:block;width:100%;height:auto}
+.n{opacity:0;transform-box:fill-box;transform-origin:center}
+.run .n{animation:pp .5s both}
+@keyframes pp{from{opacity:0;transform:scale(.2)}to{opacity:1}}
+.tree path{stroke-dasharray:300;stroke-dashoffset:300}
+.run path{animation:dr 2s .2s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.chip{position:absolute;background:#fff;border-radius:14px;padding:4px 14px;font:700 14px ui-monospace,Menlo,monospace;box-shadow:0 8px 22px rgba(0,0,0,.14);animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.c1{top:-14px;right:20px;color:var(--b1)}.c2{bottom:-14px;left:24px;background:var(--am);color:var(--tx);animation-delay:.8s}.c3{top:42%;right:-12px;background:var(--b1);color:#fff;animation-delay:1.6s}
+.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:26px 4px 6px}
+.ft div{display:flex;gap:14px;align-items:center;padding:16px 18px;transition:transform .2s}
+.ft div:hover{transform:translateY(-5px)}
+.ic{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font:800 15px ui-monospace,Menlo,monospace;background:var(--am);color:var(--tx)}
+.ft b{display:block;line-height:1.25}
+.ft span{font-size:14px;color:var(--mu)}
+.sec{margin-top:62px}
+.lb{display:inline-block;background:var(--b3);color:var(--b1);border-radius:99px;padding:3px 14px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sec h2{margin:10px 0 14px;font-size:clamp(28px,5vw,42px);line-height:1.12;letter-spacing:-.02em;font-weight:800}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.cd{padding:22px 24px}
+.cd h3{margin:0 0 6px;font-size:19px}
+.cd p{margin:0 0 8px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#FFF1D6;color:#6b5a38;border-radius:8px;padding:1px 8px;font-size:14px}
+.tp{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tp span{background:var(--b1);color:#fff;border-radius:99px;padding:3px 16px;font-size:14px;font-weight:700}
+.tp span:nth-child(2n){background:var(--am);color:var(--tx)}
+.ch{border-radius:22px;padding:12px 16px;margin-top:8px;transition:transform .3s}
+.ch>span{display:block;font-weight:700;font-size:14.5px}
+.ch:hover{transform:scale(1.015)}
+.k0{background:#EAF5FD}.k1{background:#D4EBFB}.k2{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff}.k3{background:var(--am);color:var(--tx)}
+.ok{color:#15803d}.no{color:#b91c1c}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ds{font:700 19px ui-monospace,Menlo,monospace;margin:8px 0}
+.ds div{animation:up .4s;padding:3px 0}
+.ds small{color:var(--br);font-weight:500}
+@keyframes up{from{opacity:0;transform:translateX(-16px)}}
+input{font:700 16px ui-monospace,Menlo,monospace;border:2px solid var(--b3);border-radius:99px;padding:8px 18px;width:180px;max-width:100%;background:#fff}
+input:focus{outline:none;border-color:var(--b1)}
+.tape{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px;min-height:42px}
+.tape span{min-width:38px;height:40px;padding:0 8px;border-radius:12px;background:#fff;border:2px solid var(--b3);display:grid;place-items:center;font:700 16px ui-monospace,Menlo,monospace;transition:.3s}
+.tape .dn{background:var(--b1);border-color:var(--b1);color:#fff}
+.tape .cu{background:var(--am);border-color:var(--am);transform:translateY(-6px)}
+.two{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.sk{display:flex;flex-direction:column-reverse;gap:5px;width:130px;min-height:140px;background:#fff;border:2px solid var(--b3);border-radius:16px;padding:8px}
+.si{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;border-radius:10px;text-align:center;font:700 13px ui-monospace,Menlo,monospace;padding:3px 0}
+.si.base{background:#E9DDC6;color:var(--br)}
+.si.nw{animation:dp .5s}
+@keyframes dp{from{transform:translateY(-80px);opacity:0}}
+.mono{font:600 13.5px/1.6 ui-monospace,Menlo,monospace;color:var(--br)}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:600;background:#fff;border:2px solid var(--b3);border-radius:16px;padding:10px 16px;margin:8px 0;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--b2);transform:translateX(4px)}
+.opt.g{background:#dcfce7;border-color:#22c55e}.opt.x{background:#fee2e2;border-color:#ef4444}
+.fl2{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.fl2 button{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--b3);background:#fff;color:var(--tx);border-radius:99px;padding:7px 18px;cursor:pointer;transition:.2s}
+.fl2 button.on{background:linear-gradient(135deg,var(--b1),var(--b2));border-color:transparent;color:#fff}
+.pc{transition:transform .2s}.pc:hover{transform:translateY(-5px)}.pc.hide{display:none}
+.em{font-size:30px;line-height:1}
+.pc small{display:block;border-top:1px dashed var(--b3);padding-top:6px;color:var(--br);font-weight:600}
+.tg2{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.tg2 i{font-style:normal;font-size:11.5px;font-weight:700;background:var(--b3);color:var(--b1);border-radius:99px;padding:1px 10px}
+.fd{display:block;font-weight:700;font-size:14px;margin-top:12px}
+.res{display:inline-block;margin-top:2px;font-weight:700;font-size:13.5px;border-radius:99px;padding:1px 12px}.res.y{background:#dcfce7;color:#15803d}.res.n{background:#fee2e2;color:#b91c1c}
+.cl{background:linear-gradient(135deg,var(--b1),var(--b2))!important;color:#fff}
+.cl h3{color:#fff}
+.cl .tp span{background:rgba(255,255,255,.22);color:#fff}.cl .tp span:nth-child(2n){background:var(--am);color:var(--tx)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+footer{text-align:center;margin-top:50px;color:var(--br);font-weight:700}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:30px 22px;border-radius:32px}.pill.nv{display:none}.vis{margin:8px 6px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.n{opacity:1}.tree path{stroke-dashoffset:0}}
+.h2{position:relative;overflow:hidden;border-radius:44px;text-align:center;padding:68px 20px 0}
+.h2>*{position:relative}
+.orb{position:absolute!important;border-radius:50%;filter:blur(54px);opacity:.6;animation:dr2 9s ease-in-out infinite alternate}
+.o1{width:300px;height:300px;background:#BADFF9;left:-70px;top:-70px}.o2{width:320px;height:320px;background:#FDC676;right:-90px;top:30px;animation-delay:2s}
+@keyframes dr2{to{transform:translate(40px,30px) scale(1.15)}}
+.h2 h1,.sec .h2 h2{margin:16px 0 10px;font-size:clamp(46px,10vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+.gt{background:linear-gradient(90deg,var(--b1),var(--b2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(18px,3vw,24px);font-weight:600;color:var(--mu);margin:0 0 28px}
+.sec .h2 h2{font-size:clamp(34px,8vw,88px);line-height:1.02}
+#rw2{min-width:8ch}
+.rw{display:inline-block;min-width:5.5ch;color:var(--b1);font-weight:800;border-bottom:4px solid var(--am);transition:.35s}
+.rw.out{opacity:0;transform:translateY(10px)}
+.mqw{overflow:hidden;margin:50px -20px 0;padding:16px 0;background:rgba(255,255,255,.6);border-top:1px solid #fff}
+.mt{display:flex;gap:12px;width:max-content;animation:mqs 30s linear infinite}
+.mt span{font:700 15px ui-monospace,Menlo,monospace;background:#fff;border-radius:99px;padding:5px 18px;box-shadow:0 4px 12px rgba(0,141,233,.12);color:var(--b1)}
+.mt span:nth-child(3n){background:var(--am);color:var(--tx)}
+@keyframes mqs{to{transform:translateX(-50%)}}
+@media(max-width:860px){.h2{border-radius:32px;padding-top:48px}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top">
+<nav class="pill gl"><a class="on" id="t1" href="#what">01. Context-Free Language</a><a id="t2" href="#pemanfaatan">02. Pemanfaatan TBFA</a></nav>
+<nav class="pill nv gl"><a href="#what">What</a><a href="#why">Why</a><a href="#how">How</a><a href="#mesin">Mesin Logic</a><a href="#contoh">Examples</a><a href="#latihan">Latihan</a><a href="#pemanfaatan">Pemanfaatan</a></nav>
+</div>
+
+<section class="h2 gl">
+<i class="orb o1"></i><i class="orb o2"></i>
+<span class="lb">Teori Bahasa dan Automata</span>
+<h1><span class="gt">Context-Free</span><br>Language</h1>
+<p class="sub">Pahami <span class="rw" id="rw">Grammar</span> lewat simulasi interaktif</p>
+<a class="bt p" href="#what">Mulai Belajar →</a><a class="bt" href="#latihan">Coba Mini Kuis</a>
+<div class="mqw" aria-hidden="true"><div class="mt"><span>S → aSb</span><span>ε</span><span>aⁿbⁿ</span><span>( )</span><span>Z₀</span><span>push A</span><span>pop A</span><span>E → E+T</span><span>{ }</span><span>q0 → q1</span><span>Tipe 2</span><span>stack</span><span>S → aSb</span><span>ε</span><span>aⁿbⁿ</span><span>( )</span><span>Z₀</span><span>push A</span><span>pop A</span><span>E → E+T</span><span>{ }</span><span>q0 → q1</span><span>Tipe 2</span><span>stack</span></div></div>
+</section>
+
+<div class="ft">
+<div class="gl"><span class="ic">{ }</span><p style="margin:0"><b>Tipe-2 Chomsky</b><span>Posisi CFL di hierarki bahasa</span></p></div>
+<div class="gl"><span class="ic" style="background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff">+S</span><p style="margin:0"><b>PDA = NFA + Stack</b><span>Memori tambahan LIFO</span></p></div>
+<div class="gl"><span class="ic" style="background:var(--b3)">aⁿbⁿ</span><p style="margin:0"><b>Bahasa klasik</b><span>Gagal di DFA, lolos di PDA</span></p></div>
+</div>
+
+<section class="sec rv" id="what"><span class="lb">01 · What</span><h2>Apa itu Context-Free Language?</h2>
+<div class="g2">
+<div class="gl cd"><h3>Definisi</h3><p><b>CFL</b> adalah bahasa yang dihasilkan oleh <b>Context-Free Grammar (CFG)</b>. Setiap aturannya berbentuk <code>A → α</code>, jadi variabel di ruas kiri boleh diganti tanpa melihat konteks sekitarnya.</p>
+<div class="tp"><span>V · variabel</span><span>Σ · terminal</span><span>R · aturan</span><span>S · simbol awal</span></div><p><code>G = (V, Σ, R, S)</code></p></div>
+<div class="gl cd"><h3>Relasi dengan Klasifikasi Chomsky</h3>
+<div class="ch k0"><span>Tipe 0 · Recursively Enumerable · Turing Machine</span>
+<div class="ch k1"><span>Tipe 1 · Context Sensitive · Linear Bounded</span>
+<div class="ch k2"><span>Tipe 2 · Context-Free · Pushdown Automata</span>
+<div class="ch k3"><span>Tipe 3 · Regular · Finite Automata</span></div></div></div></div></div>
+</div></section>
+
+<section class="sec rv" id="why"><span class="lb">02 · Why</span><h2>Mengapa memori berhingga tidak cukup?</h2>
+<div class="g2">
+<div class="gl cd"><h3>DFA / NFA <span class="no">✗</span></h3><p>Hanya mengingat state saat ini, sehingga tak bisa menghitung <code>a</code> yang jumlahnya tak terbatas untuk dicocokkan dengan <code>b</code>.</p></div>
+<div class="gl cd"><h3>PDA <span class="ok">✓</span></h3><p>Punya <b>stack</b> (masuk terakhir, keluar pertama, seperti tumpukan piring): <code>a</code> di-push, <code>b</code> di-pop.</p></div>
+<div class="gl cd"><h3>Struktur bersarang</h3><p class="mono">((a + b) * c)<br>if { while { } }<br>&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;</p><p>Semuanya butuh stack, dan sintaks bahasa pemrograman ditulis dengan CFG.</p></div>
+</div></section>
+
+<section class="sec rv" id="how"><span class="lb">03 · How</span><h2>Bagaimana CFG bekerja?</h2>
+<div class="gl cd"><p>String dibentuk lewat <b>derivasi</b>: terapkan aturan berulang dari simbol awal sampai tersisa terminal. Grammar <code>S → aSb | ε</code>, string <code>aaabbb</code>:</p>
+<div class="row"><button class="bt p s" id="dn">Langkah berikutnya →</button><button class="bt s" id="dr">Ulang</button></div>
+<div class="ds" id="dv"></div>
+<p><b>Ambigu</b> jika satu string punya lebih dari satu parse tree (solusi: grammar bertingkat). <b>CNF</b>: <code>A → BC | a</code>, <b>GNF</b>: <code>A → aα</code>. <b>Pumping lemma</b> membuktikan <code>aⁿbⁿcⁿ</code> bukan CFL.</p></div></section>
+
+<section class="sec rv" id="mesin"><span class="lb">04 · Mesin Logic</span><h2>Pushdown Automata (PDA)</h2>
+<div class="gl cd"><p><b>What:</b> finite automata yang diberi stack, ekuivalen dengan CFG. Formalnya <code>(Q, Σ, Γ, δ, q₀, Z₀, F)</code>.<br><b>How:</b> tiap transisi membaca input dan puncak stack lalu push atau pop. Untuk <code>aⁿbⁿ</code>: a → push A, b → pop A; diterima jika input habis dan stack kosong.</p>
+<div class="row"><input id="pi" value="aabb" aria-label="String input" autocapitalize="off"><button class="bt p s" id="pn">Langkah ▶</button><button class="bt s" id="pa">Otomatis</button><button class="bt s" id="pr">Ulang</button></div>
+<div class="tape" id="pt"></div>
+<div class="two"><div class="sk" id="ps"></div><div><b>Status</b><div id="pm" style="margin-top:4px"></div></div></div></div></section>
+
+<section class="sec rv" id="contoh"><span class="lb">05 · Examples</span><h2>Contoh grammar</h2>
+<div class="g2">
+<div class="gl cd"><h3>aⁿbⁿ</h3><p><code>S → aSb | ε</code></p><p class="mono">S ⇒ aSb ⇒ aaSbb ⇒ aabb</p></div>
+<div class="gl cd"><h3>Palindrom {a, b}</h3><p><code>S → aSa | bSb | a | b | ε</code></p><p class="mono">S ⇒ aSa ⇒ abSba ⇒ abba</p></div>
+<div class="gl cd"><h3>Kurung seimbang</h3><p><code>S → (S)S | ε</code></p><p class="mono">S ⇒ (S)S ⇒ ()S ⇒ ()</p></div>
+<div class="gl cd"><h3>Ekspresi aritmetika</h3><p><code>E → E+T | T</code> <code>T → T*F | F</code> <code>F → (E) | id</code></p><p class="mono">E ⇒ E+T ⇒ T+T ⇒ F+T ⇒ id+T ⇒ id+T*F ⇒ … ⇒ id+id*id</p></div>
+</div></section>
+
+<section class="sec rv" id="latihan"><span class="lb">Latihan</span><h2>Mini kuis</h2>
+<div class="gl cd" id="qz"></div></section>
+<section class="sec rv" id="pemanfaatan">
+<div class="h2 gl">
+<i class="orb o1"></i><i class="orb o2"></i>
+<span class="lb">02 · Pemanfaatan</span>
+<h2><span class="gt">Pemanfaatan</span><br>Teori Automata</h2>
+<p class="sub">Dipakai pada <span class="rw" id="rw2">Compiler</span> dan teknologi sehari-hari</p>
+<a class="bt p" href="#fl">Lihat Penerapan →</a><a class="bt" href="#lab">Coba Regex</a>
+<div class="mqw" aria-hidden="true"><div class="mt"><span>Compiler</span><span>Regex</span><span>Parsing HTML</span><span>NLP</span><span>Game</span><span>TCP</span><span>DFA</span><span>CFG</span><span>PDA</span><span>FSM</span><span>Bioinformatika</span><span>Keamanan</span><span>Compiler</span><span>Regex</span><span>Parsing HTML</span><span>NLP</span><span>Game</span><span>TCP</span><span>DFA</span><span>CFG</span><span>PDA</span><span>FSM</span><span>Bioinformatika</span><span>Keamanan</span></div></div>
+</div>
+<div class="ft">
+<div class="gl"><span class="ic">.*</span><p style="margin:0"><b>Regex / DFA</b><span>Mengenali pola dan token</span></p></div>
+<div class="gl"><span class="ic" style="background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff">+S</span><p style="margin:0"><b>CFG dan PDA</b><span>Memeriksa struktur bersarang</span></p></div>
+<div class="gl"><span class="ic" style="background:var(--b3)">q0</span><p style="margin:0"><b>FSM</b><span>Memodelkan perilaku sistem</span></p></div>
+</div>
+<div class="fl2" id="fl"><button class="on" data-t="all">Semua</button><button data-t="dfa">Regex / DFA</button><button data-t="cfg">CFG</button><button data-t="pda">PDA</button><button data-t="fsm">FSM</button></div>
+<div class="g2" id="pb">
+<div class="gl cd pc" data-t="dfa cfg pda"><div class="em">🛠️</div><h3>Compiler dan Interpreter</h3><p>Lexical analyzer memecah kode menjadi token memakai automata; parser memeriksa sintaks memakai CFG dan prinsip PDA.</p><small>Contoh: GCC, Python, Java</small><div class="tg2"><i>DFA</i><i>CFG</i><i>PDA</i></div></div>
+<div class="gl cd pc" data-t="dfa"><div class="em">🔍</div><h3>Regular Expression</h3><p>Validasi email, nomor HP, dan password serta pencarian teks bekerja dengan mesin automata di baliknya.</p><small>Contoh: Ctrl+F, grep, validasi form</small><div class="tg2"><i>Regex</i><i>NFA/DFA</i></div></div>
+<div class="gl cd pc" data-t="cfg pda"><div class="em">🌐</div><h3>Parsing HTML, XML, JSON</h3><p>Tag dan kurung yang bersarang butuh grammar context-free untuk diperiksa dan dibentuk menjadi pohon.</p><small>Contoh: mesin render browser</small><div class="tg2"><i>CFG</i><i>Parse tree</i></div></div>
+<div class="gl cd pc" data-t="cfg"><div class="em">💬</div><h3>Natural Language Processing</h3><p>Struktur kalimat (subjek, predikat, objek) dimodelkan dengan grammar untuk analisis sintaksis.</p><small>Contoh: penerjemah mesin, asisten suara</small><div class="tg2"><i>CFG</i><i>Parsing</i></div></div>
+<div class="gl cd pc" data-t="fsm"><div class="em">🎮</div><h3>Game, UI, dan Embedded</h3><p>Perilaku NPC, alur layar aplikasi, dan perangkat otomatis dimodelkan sebagai finite state machine.</p><small>Contoh: lampu lalu lintas, mesin vending</small><div class="tg2"><i>FSM</i><i>Mealy/Moore</i></div></div>
+<div class="gl cd pc" data-t="dfa fsm"><div class="em">🛡️</div><h3>Keamanan dan Verifikasi</h3><p>Intrusion detection mencocokkan pola serangan; model checking memastikan sistem tak masuk state berbahaya.</p><small>Contoh: antivirus, IDS</small><div class="tg2"><i>Pattern matching</i><i>Model checking</i></div></div>
+<div class="gl cd pc" data-t="dfa cfg"><div class="em">🧬</div><h3>Bioinformatika</h3><p>Pencarian pola pada urutan DNA dan pemodelan struktur sekunder RNA dengan automata dan grammar.</p><small>Contoh: analisis genom</small><div class="tg2"><i>Pattern matching</i><i>SCFG</i></div></div>
+<div class="gl cd pc" data-t="fsm"><div class="em">📡</div><h3>Protokol Jaringan</h3><p>Koneksi TCP (LISTEN, SYN-SENT, ESTABLISHED, dst.) digambarkan sebagai diagram state agar perilakunya tepat.</p><small>Contoh: TCP handshake</small><div class="tg2"><i>FSM</i><i>State diagram</i></div></div>
+</div>
+<div class="gl cd" style="margin-top:22px"><h3 id="lab">Coba: validasi dengan regex</h3><p>Regular expression setara dengan finite automata. Ketik sesuatu dan lihat apakah polanya cocok.</p>
+<label class="fd" for="em">Email</label><input id="em" value="budi@kampus.ac.id" autocapitalize="off" style="width:280px"> <code>^[\w.+-]+@[\w-]+(\.[\w-]+)+$</code> <span id="em_r" class="res"></span>
+<label class="fd" for="hp">Nomor HP Indonesia</label><input id="hp" value="081234567890" style="width:280px"> <code>^(\+62|0)8\d{8,11}$</code> <span id="hp_r" class="res"></span></div>
+<div class="gl cd cl" style="margin-top:22px"><h3 style="font-size:24px">Kesimpulan</h3><p>Teori bahasa formal dan automata membantu kita memahami bagaimana komputer membaca, memeriksa, dan memahami bahasa, baik bahasa pemrograman maupun bahasa manusia.</p>
+<div class="tp"><span>Regex / DFA: mengenali pola</span><span>CFG: struktur bersarang</span><span>PDA: memeriksa dengan stack</span><span>FSM: perilaku sistem</span></div></div></section>
+<footer>Tugas TBO: Teori Bahasa dan Automata<br><a class="bt s" style="display:inline-block;margin-top:10px" href="https://github.com/nursyafika761-blip/Tugas-tbo-2" target="_blank" rel="noopener">Lihat di GitHub</a></footer>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+/* reveal */
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+/* hero tree loop */
+/* derivasi */
+var DS=['S','aSb','aaSbb','aaaSbbb','aaabbb'],RU=['mulai','S → aSb','S → aSb','S → aSb','S → ε'],di=0;
+function dd(){var h='';for(var k=0;k<=di;k++)h+='<div>'+(k?'⇒ ':'')+DS[k]+' <small>('+RU[k]+')</small></div>';$('dv').innerHTML=h}
+$('dn').onclick=function(){if(di<DS.length-1)di++;dd()};
+$('dr').onclick=function(){di=0;dd()};dd();
+/* simulator PDA */
+var s,i,st,bad,cx,tm;
+function init(){clearInterval(tm);s=$('pi').value.trim();i=0;st=[];bad='';cx={};draw()}
+function step(){
+  if(bad||i>=s.length)return false;
+  var c=s[i];cx.p=0;
+  if(c==='a'){if(cx.b)bad='a muncul setelah b';else{st.push('A');cx.p=1}}
+  else if(c==='b'){cx.b=1;if(!st.length)bad='stack kosong saat membaca b';else st.pop()}
+  else bad='gunakan hanya a dan b';
+  if(!bad)i++;draw();return !bad&&i<s.length;
+}
+function draw(){
+  var h='';for(var k=0;k<s.length;k++)h+='<span class="'+(k<i?'dn':(k===i&&!bad?'cu':''))+'">'+s[k]+'</span>';
+  $('pt').innerHTML=h||'<span>ε</span>';
+  $('ps').innerHTML='<div class="si base">Z0 (BASE)</div>'+st.map(function(x,k){return '<div class="si'+(k===st.length-1&&cx.p?' nw':'')+'">PUSH: '+x+'</div>'}).join('');
+  var m;
+  if(bad)m='<b class="no">DITOLAK</b> · '+bad;
+  else if(i>=s.length)m=st.length?'<b class="no">DITOLAK</b> · stack belum kosong':'<b class="ok">DITERIMA</b> · stack kosong';
+  else m='Berikutnya: baca <b>'+s[i]+'</b>';
+  $('pm').innerHTML=m;
+}
+$('pn').onclick=function(){clearInterval(tm);step()};
+$('pa').onclick=function(){clearInterval(tm);tm=setInterval(function(){if(!step())clearInterval(tm)},750)};
+$('pr').onclick=init;$('pi').oninput=init;init();
+/* kuis */
+var Q=[['CFL berada di tipe berapa pada Hierarki Chomsky?',['Tipe 0','Tipe 1','Tipe 2','Tipe 3'],2,'CFL adalah Tipe 2, dikenali Pushdown Automata.'],
+['Memori tambahan pada PDA berbentuk...',['Queue','Stack','Array','Graph'],1,'Stack bersifat LIFO.'],
+['Bahasa mana yang BUKAN CFL?',['aⁿbⁿ','Palindrom','Kurung seimbang','aⁿbⁿcⁿ'],3,'aⁿbⁿcⁿ dibuktikan bukan CFL dengan pumping lemma.'],
+['Grammar disebut ambigu jika...',['Tanpa simbol awal','Satu string punya lebih dari satu parse tree','Hanya punya terminal','Aturannya panjang'],1,'Ambiguitas berarti lebih dari satu parse tree.']],qi=0,sc=0;
+function qz(){
+  if(qi>=Q.length){$('qz').innerHTML='<h3 style="font-size:26px">Skor: '+sc+' / '+Q.length+(sc===Q.length?' 🎉':'')+'</h3><button class="bt p s" id="qr">Ulangi</button>';$('qr').onclick=function(){qi=0;sc=0;qz()};return}
+  var q=Q[qi],h='<b style="color:var(--b1)">Soal '+(qi+1)+' dari '+Q.length+'</b><h3 style="margin:4px 0 8px">'+q[0]+'</h3>';
+  q[1].forEach(function(o,k){h+='<button class="opt" data-o="'+k+'">'+o+'</button>'});
+  $('qz').innerHTML=h+'<div id="qe"></div>';
+  $('qz').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+    var k=+b.getAttribute('data-o');
+    document.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(+x.getAttribute('data-o')===q[2])x.classList.add('g')});
+    if(k===q[2])sc++;else b.classList.add('x');
+    $('qe').innerHTML='<p style="margin:10px 0"><b>'+q[3]+'</b></p><button class="bt p s" id="qn">'+(qi+1<Q.length?'Lanjut →':'Lihat skor')+'</button>';
+    $('qn').onclick=function(){qi++;qz()};
+  }});
+}
+qz();
+var fb=document.querySelectorAll('#fl button'),pc=document.querySelectorAll('#pb .pc');
+fb.forEach(function(x){x.onclick=function(){
+  fb.forEach(function(y){y.className=y===x?'on':''});
+  var t=x.getAttribute('data-t');
+  pc.forEach(function(c){c.classList.toggle('hide',t!=='all'&&c.getAttribute('data-t').split(' ').indexOf(t)<0)});
+}});
+function bind(i,o,re){
+  var a=$(i),b=$(o);
+  function f(){var ok=re.test(a.value.trim());b.className='res '+(ok?'y':'n');b.textContent=ok?'✓ Cocok':'✗ Tidak cocok'}
+  a.addEventListener('input',f);f();
+}
+bind('em','em_r',/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/);
+bind('hp','hp_r',/^(\+62|0)8\d{8,11}$/);
+new IntersectionObserver(function(e){e.forEach(function(x){$('t2').classList.toggle('on',x.isIntersecting);$('t1').classList.toggle('on',!x.isIntersecting)})},{rootMargin:'-40% 0px -40% 0px'}).observe($('pemanfaatan'));
+var W=['Grammar','Derivasi','Stack','Mesin PDA'],wi=0;
+setInterval(function(){var r=$('rw');r.classList.add('out');setTimeout(function(){wi=(wi+1)%W.length;r.textContent=W[wi];r.classList.remove('out')},350)},2200);
+var W2=['Compiler','Regex','Browser','Game','Jaringan'],w2=0;
+setInterval(function(){var r=$('rw2');r.classList.add('out');setTimeout(function(){w2=(w2+1)%W2.length;r.textContent=W2[w2];r.classList.remove('out')},350)},2200);
+</script>
+</body>
+</html>
